@@ -4,7 +4,7 @@ def TestSeedUpdate(install_image):
     test_name = "seed-update"
     test_seed = {
         "install.json": "{}",
-        "update.json": """{"auto_reboot":true,"channel":"testing","check_frequency":"1h","maintenance_windows":[{"start_hour":6,"start_minute":15,"end_hour":16,"end_minute":30}]}"""
+        "update.json": """{"auto_reboot":true,"channel":"testing","check_frequency":"never","maintenance_windows":[{"start_hour":6,"start_minute":15,"end_hour":16,"end_minute":30}]}"""
     }
 
     test_image, os_name, os_version, client_cert_name = util._prepare_test_image(install_image, test_seed)
@@ -23,8 +23,8 @@ def TestSeedUpdate(install_image):
         if result["metadata"]["config"]["channel"] != "testing":
             raise IncusOSException("expected channel to be 'testing'")
 
-        if result["metadata"]["config"]["check_frequency"] != "1h":
-            raise IncusOSException("expected check_frequency to be '1h'")
+        if result["metadata"]["config"]["check_frequency"] != "never":
+            raise IncusOSException("expected check_frequency to be 'never'")
 
         if len(result["metadata"]["config"]["maintenance_windows"]) != 1:
             raise IncusOSException("expected a single maintenance window to be defined")
